@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Loja de Som Automotivo VITTA</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <h1>=-=- VITTA -=-=</h1>
+    <h2>LOJA DE PEÇAS E SONS AUTOMOTIVOS</h2>
+    <p>Os melhores equipamentos para o som do seu carro.</p>
+
+    <h2>Produtos</h2>
+
+    <div class="produtos">
+
+        <div class="card">
+            <img src="imagens/caixa.jpg" alt="Caixa de Som">
+            <h3>Caixa de Som 12"</h3>
+            <p>Preço: R$ 300,00</p>
+            <p>Entrega: 5 dias úteis</p>
+            <button onclick="adicionarProduto('Caixa de Som 12', 300)">
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/modulo.jpg" alt="Módulo">
+            <h3>Módulo Amplificador</h3>
+            <p>Preço: R$ 450,00</p>
+            <p>Entrega: 7 dias úteis</p>
+            <button onclick="adicionarProduto('Módulo Amplificador', 450)">
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/subwoofer.jpg" alt="Subwoofer">
+            <h3>Kit Subwoofer</h3>
+            <p>Preço: R$ 600,00</p>
+            <p>Entrega: 10 dias úteis</p>
+            <button onclick="adicionarProduto('Kit Subwoofer', 600)">
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/tweeter.jpg" alt="Tweeter">
+            <h3>Par de Tweeters</h3>
+            <p>Preço: R$ 120,00</p>
+            <p>Entrega: 4 dias úteis</p>
+            <button onclick="adicionarProduto('Par de Tweeters', 120)">
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/kit2vias.jpg" alt="Kit 2 Vias">
+            <h3>Kit 2 Vias</h3>
+            <p>Preço: R$ 350,00</p>
+            <p>Entrega: 6 dias úteis</p>
+            <button onclick="adicionarProduto('Kit 2 Vias', 350)">
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+    </div>
+
+    <div id="areaCompra">
+
+        <!-- CARRINHO -->
+        <div class="box">
+            <h2>Carrinho</h2>
+            <div id="itens"></div>
+            <p id="total">TOTAL: R$ 0</p>
+            <p>Agora selecione o método de pagamento e finalize a compra a direita.</p>
+
+        </div>
+
+        <!-- PAGAMENTO -->
+        <div class="box">
+            <h2>Pagamento</h2>
+
+            <select id="pagamento" onchange="calcularPagamento()">
+                <option value="normal">Selecione a forma de pagamento</option>
+                <option value="pix">Pix (10% de desconto)</option>
+                <option value="debito">Cartão de débito (5% de desconto)</option>
+                <option value="credito">Cartão de crédito (5% de taxa)</option>
+            </select>
+
+            <p id="mensagemPagamento"></p>
+            <p id="totalFinal">Total com o método selecionado: R$ 0</p>
+
+            <button id="finalizar">Finalizar compra</button>
+        </div>
+
+    </div>
+
+    <div id="comprovante" style="display:none;">
+        <h2>Compra finalizada!</h2>
+
+        <p id="numero-pedido"></p>
+        <p id="data-compra"></p>
+
+        <h3>Itens comprados:</h3>
+        <ul id="itens-comprovante"></ul>
+
+        <p id="total-comprovante"></p>
+        <p id="estimativa-entrega"></p>
+
+        <button onclick="fecharComprovante()">Fechar</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
